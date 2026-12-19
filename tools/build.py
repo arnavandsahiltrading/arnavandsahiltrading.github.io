@@ -298,7 +298,7 @@ page("fmcg-distributor",
   "FMCG distributor", "FMCG distributor &amp; kirana wholesaler in Purulia",
   "One supplier for everything a kirana shop reorders: oil, sugar, tea, detergent, soap, rice, atta, dal, spices and more. Super stockist and distributor for leading brands, at distributor rates.",
   ("এফএমসিজি ডিস্ট্রিবিউটর ও মুদি পাইকারি, রঘুনাথপুর", "एफएमसीजी डिस्ट्रीब्यूटर और किराना थोक, रघुनाथपुर"),
-  "fmcg.jpg", "Hi, I found your FMCG page. Please share today's rate for: ",
+  "hero-warehouse.jpg", "Hi, I found your FMCG page. Please share today's rate for: ",
   f'''  <section>
     <div class="wrap">
       <p class="kicker">Brands and our role</p>
@@ -308,7 +308,7 @@ page("fmcg-distributor",
   </section>
   <section style="padding-top:0">
     <div class="wrap split">
-      <img src="/img/dal.jpg" alt="Loose dal, atta and pulses in open sacks at the AST shop" width="1400" height="1050" loading="lazy">
+      <img src="/img/tea.jpg" alt="City Gold tea stock in the Arnav And Sahil Trading warehouse" width="1400" height="1050" loading="lazy">
       <div class="prose">
         <p class="kicker">Kirana wholesale</p>
         <h2>Everything a kirana shop reorders</h2>
