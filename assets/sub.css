@@ -1,0 +1,33 @@
+/* Extra styles for product pages (used with site.css) */
+.subhero{position:relative;color:#fff;background:var(--green) center/cover;min-height:440px;display:flex;align-items:center}
+.subhero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,18,.82) 0%,rgba(8,26,18,.45) 60%,rgba(8,26,18,.15) 100%)}
+.subhero .wrap{position:relative;padding-block:64px;width:100%}
+.subhero h1{font-size:clamp(34px,5.4vw,62px);max-width:16ch;font-weight:600}
+.subhero p{font-size:clamp(17px,2vw,20px);max-width:56ch;margin:16px 0 0;opacity:.92}
+.crumbs{font-size:14px;opacity:.85;margin-bottom:14px}
+.crumbs a{text-decoration:none}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:30px}
+.pack{padding:24px;box-shadow:0 0 0 .5px var(--line);background:#fff}
+.pack b{display:block;font-size:20px;color:var(--green);margin-bottom:6px}
+.pack p{margin:0;color:var(--muted);font-size:15px}
+.prose{max-width:76ch}
+.prose p{color:#2b3a33}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.qa{display:grid;gap:0;margin-top:26px;max-width:900px}
+.qa div{padding:18px 0;border-top:1px solid var(--line)}
+.qa b{display:block;font-size:18px}
+.qa p{margin:6px 0 0;color:var(--muted)}
+.more{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-weight:600}
+@media (max-width:900px){.split{grid-template-columns:1fr}.subhero{min-height:380px}}
+/* phone action bar */
+.actbar{position:fixed;left:0;right:0;bottom:0;z-index:12;display:none;grid-template-columns:1fr 1fr;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.15);padding-bottom:env(safe-area-inset-bottom)}
+.actbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 10px;font-weight:700;text-decoration:none;font-size:16px}
+.actbar a.w{background:var(--wa);color:#fff}
+.actbar a.d{color:var(--green)}
+.actbar svg{width:20px;height:20px}
+@media (max-width:900px){.actbar{display:grid}.fab{display:none!important}body{padding-bottom:64px}}
+.prose .towns li{border-color:var(--line);color:var(--ink)}
+.prose .towns{justify-content:flex-start}

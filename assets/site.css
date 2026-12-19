@@ -1,0 +1,154 @@
+/* Layout: corporate FMCG style. Mint header + dark strip, full-width photo hero, story block, alternating colour panels per product line, big brands heading, delivery banner, visit + map. */
+:root{
+  --ink:#10211a; --muted:#4f5f57; --paper:#ffffff; --line:#e3e8e4;
+  --green:#0f2e20; --green-2:#204e36; --mint-1:#bfe6cf; --mint-2:#8fd3b0;
+  --sage:#e3ebcf; --orange:#eeb46e; --blush:#f4dccf; --sand:#f6efe2; --wa:#1f8f4e;
+  --display:"Outfit",system-ui,sans-serif; --body:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif; --tall:"Oswald","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:clamp(28px,4vw,44px)}
+.kicker{font-size:15px;font-weight:600;color:var(--green-2);margin:0 0 6px}
+section{padding-block:72px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;font-weight:600;text-decoration:none;font-size:16px;background:var(--green);color:#fff;box-shadow:0 14px 30px -12px rgba(15,46,32,.55)}
+.btn.light{background:#fff;color:var(--green)}
+.btn.wa{background:var(--wa)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--mint-2);outline-offset:3px}
+.ticks{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:8px}
+.ticks li{display:flex;gap:10px;align-items:baseline;font-style:italic}
+.ticks li::before{content:"";flex:none;width:14px;height:8px;border-left:2.5px solid var(--green-2);border-bottom:2.5px solid var(--green-2);transform:rotate(-45deg) translateY(-3px)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top);background:linear-gradient(90deg,var(--mint-2),var(--mint-1))}
+.bar{display:flex;align-items:center;gap:24px;min-height:84px}
+.logo img{height:58px;width:auto}
+.nav{display:flex;gap:30px;margin-left:auto;font-weight:500;font-size:16px}
+.nav a{text-decoration:none;color:var(--green)}
+.nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.bar .wa-top{margin-left:10px;padding:10px 18px;font-size:15px}
+.strip{background:var(--green);color:#e8f4ec;font-size:14px}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;padding-block:9px}
+.strip span:last-child{opacity:.8}
+
+/* hero */
+.hero{position:relative;height:min(78vh,720px);min-height:460px;overflow:hidden;color:#fff;background:var(--green)}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:fade 14s infinite}
+.slide:nth-child(1){background-image:url(/img/hero-warehouse.jpg);animation-delay:0s}
+.slide:nth-child(2){background-image:url(/img/hero-shop.jpg);animation-delay:7s}
+@keyframes fade{0%,46%{opacity:1}54%,96%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}.slide:nth-child(1){opacity:1}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,18,.78) 0%,rgba(8,26,18,.35) 55%,rgba(8,26,18,.05) 100%)}
+.hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(38px,6.2vw,72px);max-width:13ch;font-weight:600}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:52ch;margin:18px 0 0;opacity:.92}
+.langs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:15px;opacity:.85}
+.langs span:first-child{font-family:"Noto Sans Bengali",var(--body)}
+.langs span:last-child{font-family:"Noto Sans Devanagari",var(--body)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-bottom:1px solid var(--line)}
+.facts div{padding:26px 22px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-family:var(--display);font-size:22px;color:var(--green-2)}
+.facts span{font-size:15px;color:var(--muted)}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.story img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.story p{color:var(--muted);text-align:justify;hyphens:auto}
+
+/* product panels */
+.panels{display:grid;gap:14px;padding:0 14px}
+.panel{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:460px}
+.panel .txt{padding:56px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.panel .txt p{color:#2b3a33;margin:14px 0 0}
+.panel .pic{background-size:cover;background-position:center;min-height:320px}
+.panel.rev .txt{order:2}
+.panel h3{font-size:clamp(28px,3.4vw,42px)}
+.panel .sub{font-size:20px;font-weight:600;color:var(--green-2);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips span{font-size:13px;font-weight:600;color:var(--green);background:rgba(255,255,255,.6);padding:4px 12px;white-space:nowrap}
+.p-oil{background:var(--sage)} .p-sugar{background:var(--orange)} .p-tea{background:var(--blush)} .p-fmcg{background:var(--sand)}
+.p-oil .pic{background-image:url(/img/oil.jpg)} .p-sugar .pic{background-image:url(/img/sugar.jpg)}
+.p-tea .pic{background-image:url(/img/tea.jpg)} .p-fmcg .pic{background-image:url(/img/fmcg.jpg)}
+.panel a.more{font-weight:600}
+
+/* brands */
+.bighead{font-family:var(--tall);font-weight:700;text-transform:uppercase;font-size:clamp(64px,13vw,170px);line-height:.9;text-align:center;letter-spacing:-.01em;margin:0 0 10px}
+.center{text-align:center;max-width:62ch;margin-inline:auto}
+.center p{color:var(--muted)}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0;margin-top:40px}
+.brand{background:#fff;padding:22px;box-shadow:0 0 0 .5px var(--line)}
+.brand b{font-size:21px;font-weight:700;display:block;color:var(--green)}
+.brand span{font-size:15px;color:var(--muted)}
+.role{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:3px 9px;background:#e3f2e9;color:var(--green);margin-bottom:10px}
+.role.ss{background:#fbecd2;color:#7a5207}
+.note{margin-top:20px;font-size:15px;color:var(--muted)}
+.reach{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.reach li{font-size:15px;color:var(--muted);padding-left:14px;border-left:3px solid var(--mint-2)}
+.reach b{color:var(--ink);font-weight:600}
+
+/* other lines */
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px;margin-top:30px}
+.line{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:baseline}
+.line i{font-style:normal;font-weight:700;color:var(--green-2);font-size:14px;min-width:24px}
+.line b{font-size:18px}
+.line p{grid-column:2;margin:0;color:var(--muted);font-size:15px}
+
+/* order steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:30px;counter-reset:s}
+.step{counter-increment:s;border-top:3px solid var(--green);padding-top:16px}
+.step::before{content:"0" counter(s);font-family:var(--tall);font-size:34px;color:var(--green-2);display:block;line-height:1;margin-bottom:8px}
+.step b{display:block;font-size:19px}
+.step p{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+/* delivery banner */
+.banner{position:relative;color:#fff;margin:0 14px;min-height:480px;display:flex;align-items:center;background:url(/img/delivery.jpg) center/cover}
+.banner::before{content:"";position:absolute;inset:0;background:rgba(8,26,18,.66)}
+.banner .wrap{position:relative;text-align:center;padding-block:64px}
+.banner h2{font-size:clamp(32px,5vw,58px)}
+.towns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0;padding:0;list-style:none;max-width:900px}
+.towns li{border:1px solid rgba(255,255,255,.45);padding:6px 14px;font-weight:500;font-size:15px}
+.towns li.home{background:#fff;color:var(--green);border-color:#fff}
+.banner p{max-width:70ch;margin:22px auto 0;opacity:.9;font-size:16px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;margin-top:30px;align-items:start}
+.info{display:grid;gap:18px;border-left:4px solid var(--green);padding-left:24px}
+.info dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.info dd{margin:3px 0 0;font-size:17px}
+.info dd a{font-weight:600}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-variant-numeric:tabular-nums}
+.map{overflow:hidden;min-height:340px;background:#e9efe9}
+.map iframe{display:block;width:100%;height:380px;border:0}
+
+footer{background:var(--green);color:rgba(232,244,236,.85);font-size:15px;padding-block:40px calc(40px + env(safe-area-inset-bottom));margin-top:72px}
+footer .cols{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:flex-start}
+footer img{height:58px;width:auto;background:#fff;padding:8px 12px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 26px}
+footer a{text-decoration:none}
+footer .legal{border-top:1px solid rgba(232,244,236,.2);margin-top:28px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;opacity:.8}
+
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));background:var(--wa);color:#fff;border-radius:999px;padding:13px 18px;font-weight:700;text-decoration:none;display:none;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:11}
+.fab svg{width:20px;height:20px}
+
+@media (max-width:900px){
+  .nav,.bar .wa-top{display:none}
+  .fab{display:inline-flex}
+  .strip span:last-child{display:none}
+  .story,.panel{grid-template-columns:1fr}
+  .panel.rev .txt{order:0}
+  .panel .pic{min-height:260px}
+  .panels{padding:0}
+  .banner{margin:0}
+  section{padding-block:52px}
+  .bar{min-height:70px}.logo img{height:46px}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.fab{transition:transform .15s}.btn:hover,.fab:hover{transform:translateY(-2px)}}
