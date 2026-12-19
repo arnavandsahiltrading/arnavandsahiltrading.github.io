@@ -120,8 +120,8 @@ def page(slug, title, desc, crumb, h1, intro, langs, hero_img, wa_text, body, de
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@500&family=Noto+Sans+Devanagari:wght@500&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/sub.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/sub.css?v=2">
 {lds}
 </head>
 <body>
@@ -366,7 +366,7 @@ home = open("index.html").read()
 HOME_WA = "Hi, I found you on your website. Please share today's rate for: "
 home = re.sub(r'<header class="top">.*?</header>', header(HOME_WA).replace('href="#visit"', 'href="#visit"'), home, flags=re.S)
 home = re.sub(r'<footer>.*?</body>', footer(HOME_WA) + "\n</body>", home, flags=re.S)
-if '/assets/sub.css' not in home:
-    home = home.replace('<link rel="stylesheet" href="/assets/site.css">', '<link rel="stylesheet" href="/assets/site.css">\n<link rel="stylesheet" href="/assets/sub.css">')
+if '/assets/sub.css?v=2' not in home:
+    home = home.replace('<link rel="stylesheet" href="/assets/site.css?v=2">', '<link rel="stylesheet" href="/assets/site.css?v=2">\n<link rel="stylesheet" href="/assets/sub.css?v=2">')
 open("index.html", "w").write(home)
 print("built")
