@@ -196,7 +196,7 @@ page("mustard-oil",
     <div class="wrap">
       <p class="kicker">Common questions</p>
       <h2>Mustard oil wholesale: what buyers ask</h2>
-      {qa([("What is today's wholesale price of a 15 kg mustard oil tin?","It changes daily with the market. WhatsApp us the brand and quantity and we send today's rate within minutes during shop hours."),("Do you deliver mustard oil to Bankura, Asansol and Durgapur?","Yes. Our vehicles run regular routes across Purulia, Bankura and Paschim Bardhaman districts, including Asansol, Durgapur and Barakar."),("Which mustard oil brands do you stock?","Fortune Kachi Ghani, Sonali, Hiramoti, Dhara, HM, Gokul, Patanjali and more. Ask for any brand."),("Is there a minimum order?","No minimum order. First orders from new shops are on cash or advance.")])}
+      {qa([("What is today's wholesale price of a 15 kg mustard oil tin?","It changes daily with the market. WhatsApp us the brand and quantity and we send today's rate within minutes during shop hours."),("Do you deliver mustard oil to Bankura, Asansol and Durgapur?","Yes. Our vehicles run regular routes across Purulia, Bankura and Paschim Bardhaman districts, including Asansol, Durgapur, Bishnupur and every town in between."),("Which mustard oil brands do you stock?","Fortune Kachi Ghani, Sonali, Hiramoti, Dhara, HM, Gokul, Patanjali and more. Ask for any brand."),("Is there a minimum order?","No minimum order. First orders from new shops are on cash or advance.")])}
     </div>
   </section>''',
   "Bulk mustard oil across West Bengal and Jharkhand")
@@ -324,23 +324,23 @@ DISTRICTS = [
  ("purulia","Purulia district","Wholesaler in Purulia: Edible Oil, Mustard Oil, Sugar, Tea &amp; FMCG",
   "Wholesale edible oil, mustard oil, sugar, City Gold tea and FMCG for shops across Purulia district, from our base in Raghunathpur. Regular delivery routes. Rates on WhatsApp.",
   "Wholesale supplier for shops across Purulia district",
-  "Our shop and warehouse are in Raghunathpur, so Purulia district is our home ground. Our vehicles cover the district on regular routes, delivering oil, sugar, tea and kirana goods to shops and sub-wholesalers.",
-  ["Raghunathpur","Adra","Kashipur","Para","Anara","Dubra","Cheliyama","Purulia town"],
+  "Our shop and warehouse are in Raghunathpur, so Purulia district is our home ground. Our vehicles cover the whole district on regular routes, delivering oil, sugar, tea and kirana goods to shops and sub-wholesalers.",
+  ["Raghunathpur","Purulia town","Adra","Santaldih","Neturia","Santuri","Kashipur","Para","Anara","Hura","Puncha","Manbazar","Jhalda","Balarampur","Baghmundi","Barabazar","Bundwan","Arsha","Dubra","Cheliyama","Every village in the district"],
   "hero-warehouse.jpg"),
  ("bankura","Bankura district","Wholesaler for Bankura: Edible Oil, Mustard Oil, Sugar &amp; City Gold Tea",
-  "Wholesale edible oil, mustard oil, sugar, City Gold tea and FMCG delivered to shops in Bankura district from Raghunathpur. Distributor rates. Rates on WhatsApp.",
+  "Wholesale edible oil, mustard oil, sugar, City Gold tea and FMCG delivered to shops across the whole of Bankura district, including Bishnupur, Khatra and Sonamukhi, from Raghunathpur. Distributor rates. Rates on WhatsApp.",
   "Wholesale supplier delivering to Bankura district",
-  "Shops and wholesalers in Bankura district buy oil, sugar, City Gold tea and kirana goods from us at distributor rates, delivered on our regular routes from Raghunathpur.",
-  ["Bankura town"],
+  "We cover the whole of Bankura district. Shops and wholesalers from Bankura town to Bishnupur, Khatra and Sonamukhi buy oil, sugar, City Gold tea and kirana goods from us at distributor rates, delivered on our regular routes from Raghunathpur.",
+  ["Bankura town","Bishnupur","Khatra","Sonamukhi","Barjora","Mejia","Saltora","Gangajalghati","Chhatna","Onda","Indpur","Raipur","Simlapal","Taldangra","Kotulpur","Joypur","Patrasayer","Indas","Every village in the district"],
   "tins.jpg"),
  ("asansol-durgapur","Asansol &amp; Durgapur","Wholesaler for Asansol &amp; Durgapur: Edible Oil, Mustard Oil, Sugar, Tea",
-  "Wholesale edible oil, mustard oil, sugar, City Gold tea and FMCG delivered to shops in Asansol, Durgapur, Barakar and Paschim Bardhaman from Raghunathpur. Rates on WhatsApp.",
+  "Wholesale edible oil, mustard oil, sugar, City Gold tea and FMCG delivered to shops in Asansol, Durgapur, Kulti, Raniganj and all of Paschim Bardhaman from Raghunathpur. Rates on WhatsApp.",
   "Wholesale supplier for Asansol, Durgapur and Paschim Bardhaman",
-  "We deliver oil, sugar, City Gold tea and kirana goods to shops and sub-wholesalers in Asansol, Durgapur, Barakar and across Paschim Bardhaman district, on our regular routes from Raghunathpur.",
-  ["Asansol","Durgapur","Barakar"],
+  "We deliver oil, sugar, City Gold tea and kirana goods to shops and sub-wholesalers across the whole of Paschim Bardhaman district, from Asansol, Kulti and Barakar to Raniganj, Andal and Durgapur, on our regular routes from Raghunathpur.",
+  ["Asansol","Durgapur","Kulti","Barakar","Raniganj","Jamuria","Andal","Pandabeswar","Salanpur","Chittaranjan","Kanksa","Panagarh","Faridpur","Every town in the district"],
   "oil.jpg"),
 ]
-# NOTE: town lists beyond the confirmed delivery towns must be confirmed by Sahil before going live.
+# Sahil 19 Dec: AST covers the whole of Purulia, Bankura and Paschim Bardhaman districts.
 for slug, crumb, title, desc, h1, intro, towns, img in DISTRICTS:
     tl = "".join(f"<li>{t}</li>" for t in towns)
     body = f'''  <section>
@@ -353,7 +353,7 @@ for slug, crumb, title, desc, h1, intro, towns, img in DISTRICTS:
   <section style="padding-top:0">
     <div class="wrap prose">
       <p class="kicker">Towns we serve in {crumb}</p>
-      <h2>Regular delivery to your town</h2>
+      <h2>We cover the whole district</h2>
       <ul class="towns" style="justify-content:flex-start;margin-left:0">{tl}</ul>
       <p>WhatsApp your list with your shop name and town. We reply with today's rates and the next delivery day for your area. No minimum order; first orders from new shops are on cash or advance.</p>
       {MORE}
