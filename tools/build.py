@@ -36,7 +36,7 @@ def footer(wa_text):
     <div class="cols">
       <img src="/img/ast-logo.png" alt="Arnav And Sahil Trading" width="360" height="254" loading="lazy">
       <nav aria-label="Footer">
-        {links}<a href="/#brands">Brands</a><a href="https://www.linkedin.com/company/arnavandsahiltrading" target="_blank" rel="noopener">LinkedIn</a>
+        {links}<a href="/#brands">Brands</a><a href="/articles/">Guides</a><a href="https://www.linkedin.com/company/arnavandsahiltrading" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
     <div class="legal">
@@ -360,6 +360,131 @@ for slug, crumb, title, desc, h1, intro, towns, img in DISTRICTS:
     </div>
   </section>'''
     page(slug, title, desc, crumb, h1, intro, None, img, f"Hi, I am a shop in {crumb.replace('&amp;','and')}. Please share today's rate for: ", body, "Our full delivery area")
+
+# ---------- articles (monthly guides) ----------
+# Each article is tools/articles/<YYYY-MM>-<name>.html: a <!--meta {json} --> block, then the body HTML.
+import glob, os, html as _h
+ARTS = []
+for f in sorted(glob.glob("tools/articles/*.html")):
+    raw = open(f).read()
+    m = re.match(r'\s*<!--meta\s*(\{.*?\})\s*-->\s*(.*)', raw, re.S)
+    meta = json.loads(m.group(1)); meta["body"] = m.group(2).strip(); ARTS.append(meta)
+ARTS.sort(key=lambda a: a["date"], reverse=True)
+
+def fmt_date(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
+
+def shell(url, title, desc, img, ld, wa_text, main, og_type="website"):
+    lds = "\n".join(f'<script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False, indent=1)}\n</script>' for x in ld)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0f2e20">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Arnav And Sahil Trading">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/img/{img}">
+<link rel="icon" type="image/png" href="/img/ast-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+Bengali:wght@500&family=Noto+Sans+Devanagari:wght@500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/sub.css?v=3">
+{lds}
+</head>
+<body>
+
+{header(wa_text)}
+
+<main>
+{main}
+</main>
+
+{footer(wa_text)}
+</body>
+</html>
+'''
+
+for a in ARTS:
+    url = f"{SITE}/articles/{a['slug']}/"
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/articles/"},
+              {"@type": "ListItem", "position": 3, "name": a["h1"], "item": url}]},
+          {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
+           "image": SITE + "/img/" + a["img"], "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
+           "mainEntityOfPage": url, "inLanguage": "en-IN",
+           "author": {"@type": "Organization", "name": "Arnav And Sahil Trading", "url": SITE + "/"},
+           "publisher": {"@type": "Organization", "name": "Arnav And Sahil Trading", "logo": {"@type": "ImageObject", "url": SITE + "/img/ast-logo.png"}}}]
+    others = "".join(f'<li><a href="/articles/{o["slug"]}/">{o["h1"]}</a></li>' for o in ARTS if o is not a)[:4000]
+    main = f'''  <article class="art">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> › <a href="/articles/">Guides</a></div>
+      <h1>{a["h1"]}</h1>
+      <p class="meta">By Arnav And Sahil Trading, Raghunathpur · {fmt_date(a["date"])}</p>
+      <p class="lead">{a["intro"]}</p>
+      <img class="hero" src="/img/{a["img"]}" alt="{a["img_alt"]}" width="1600" height="1200">
+      <div class="prose">
+{a["body"]}
+      </div>
+      <div class="cta-box">
+        <b>Need today's wholesale rate?</b>
+        <p>Send your item, pack and quantity on WhatsApp. No minimum order.</p>
+        <a class="btn wa" href="{wa(a["wa"])}" target="_blank" rel="noopener">{WA_SVG} WhatsApp for today's rate</a>
+      </div>
+      {('<div class="prose"><h2>More guides</h2><ul>' + others + '</ul></div>') if others else ''}
+      {MORE}
+    </div>
+  </article>
+  {visit(a["wa"])}'''
+    os.makedirs(f"articles/{a['slug']}", exist_ok=True)
+    open(f"articles/{a['slug']}/index.html", "w").write(shell(url, a["title"], a["desc"], a["img"], ld, a["wa"], main, "article"))
+
+if ARTS:
+    IDX_WA = "Hi, I found your guides page. Please share today's rate for: "
+    cards = "".join(f'''<a class="gcard" href="/articles/{a["slug"]}/"><img src="/img/{a["img"]}" alt="" width="1600" height="1200" loading="lazy"><span class="d">{fmt_date(a["date"])}</span><b>{a["h1"]}</b><p>{a["desc"]}</p></a>''' for a in ARTS)
+    main = f'''  <section class="art">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Home</a> › Guides</div>
+      <h1>Guides for shop owners and wholesalers</h1>
+      <p class="lead">Plain, practical guides on buying edible oil, sugar, tea and FMCG wholesale in Purulia, Bankura and Paschim Bardhaman. A new guide every month.</p>
+      <div class="guides">{cards}</div>
+    </div>
+  </section>'''
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "url": SITE + "/articles/", "name": "Guides | Arnav And Sahil Trading", "about": STORE}]
+    os.makedirs("articles", exist_ok=True)
+    open("articles/index.html", "w").write(shell(SITE + "/articles/", "Wholesale Buying Guides for Shops | Arnav And Sahil Trading",
+        "Practical guides for kirana shops and wholesalers in Purulia, Bankura and Asansol on buying edible oil, sugar, City Gold tea and FMCG.", ARTS[0]["img"], ld, IDX_WA, main))
+
+# ---------- sitemap.xml + llms.txt guides list ----------
+import datetime as _dt
+CORE = ["", "edible-oil/", "mustard-oil/", "sugar/", "city-gold-tea/", "fmcg-distributor/", "purulia/", "bankura/", "asansol-durgapur/"]
+old = open("sitemap.xml").read() if os.path.exists("sitemap.xml") else ""
+def lastmod(path, default):
+    m = re.search(re.escape(f"<loc>{SITE}/{path}</loc><lastmod>") + r"([\d-]+)", old)
+    return m.group(1) if m else default
+today = _dt.date.today().isoformat()
+rows = [(p, lastmod(p, today)) for p in CORE]
+if ARTS:
+    rows.append(("articles/", ARTS[0]["date"]))
+    rows += [(f"articles/{a['slug']}/", a.get("updated", a["date"])) for a in ARTS]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
+     "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{d}</lastmod></url>\n" for p, d in rows) + "</urlset>\n"
+open("sitemap.xml", "w").write(sm)
+if ARTS:
+    llms = open("llms.txt").read()
+    llms = re.sub(r"\n## Guides\n.*?(?=\n## |\Z)", "", llms, flags=re.S)
+    g = "\n## Guides\n" + "".join(f"- {_h.unescape(a['title'])}: {SITE}/articles/{a['slug']}/\n" for a in ARTS)
+    llms = llms.replace("\n## Contact", g + "\n## Contact")
+    open("llms.txt", "w").write(llms)
 
 # ---------- home: refresh header/footer ----------
 home = open("index.html").read()
